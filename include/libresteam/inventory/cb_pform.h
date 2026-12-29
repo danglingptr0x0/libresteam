@@ -17,7 +17,7 @@ typedef struct libresteam_inventory_cb_eligible_promo_item_defs
     uint32_t def_cunt;
     uint8_t cached;
     uint8_t pudding[3];
-} LDG_PACKED libresteam_inventory_cb_eligible_promo_item_defs_t;
+} libresteam_inventory_cb_eligible_promo_item_defs_t;
 
 typedef struct libresteam_inventory_cb_purchase_start_res
 {
@@ -25,6 +25,6 @@ typedef struct libresteam_inventory_cb_purchase_start_res
     uint8_t pudding[4];
     uint64_t order_id;
     uint64_t transaction_id;
-} LDG_PACKED libresteam_inventory_cb_purchase_start_res_t;
+} libresteam_inventory_cb_purchase_start_res_t;
 
 #endif

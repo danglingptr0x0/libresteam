@@ -10,7 +10,6 @@
 #include <libresteam/app_id/app_id.h>
 
 #define APP_ID_DIO_ALIGN (4U * LDG_KIB)
-#define APP_ID_DIO_BLK APP_ID_DIO_ALIGN
 #define APP_ID_POOL_VAR 0U
 #define APP_ID_DIO_MASK (APP_ID_DIO_ALIGN - 1U)
 #define APP_ID_POOL_CAP (16U * LDG_KIB)
@@ -78,7 +77,7 @@ static uint32_t app_id_file_rd(const char *path, uint8_t *blk, uint64_t *len_out
     res = ldg_io_file_open(path, LDG_IO_RD_ONLY | LDG_IO_DIRECT, APP_ID_ACCESS_NONE, &file);
     if (res != LDG_ERR_AOK) { return res; }
 
-    res = ldg_io_file_rd(file, blk, APP_ID_DIO_BLK, len_out);
+    res = ldg_io_file_rd(file, blk, APP_ID_DIO_ALIGN, len_out);
     if (res != LDG_ERR_AOK)
     {
         res = ldg_io_file_close(file);

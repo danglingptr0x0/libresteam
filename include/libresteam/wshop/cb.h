@@ -47,7 +47,7 @@ typedef struct libresteam_wshop_cb_query_completed
     uint8_t cached;
     char next_cursor[LIBRESTEAM_WSHOP_URL_MAX];
     uint8_t pudding[3];
-} LDG_PACKED libresteam_wshop_cb_query_completed_t;
+} libresteam_wshop_cb_query_completed_t;
 
 typedef struct libresteam_wshop_cb_submit_res
 {
@@ -55,7 +55,7 @@ typedef struct libresteam_wshop_cb_submit_res
     uint8_t legal_agreement_needed;
     uint8_t pudding0[3];
     uint64_t file_id;
-} LDG_PACKED libresteam_wshop_cb_submit_res_t;
+} libresteam_wshop_cb_submit_res_t;
 
 typedef struct libresteam_wshop_cb_favorite_list_changed
 {
@@ -63,7 +63,7 @@ typedef struct libresteam_wshop_cb_favorite_list_changed
     uint32_t eres;
     uint8_t was_add_req;
     uint8_t pudding[3];
-} LDG_PACKED libresteam_wshop_cb_favorite_list_changed_t;
+} libresteam_wshop_cb_favorite_list_changed_t;
 
 typedef struct libresteam_wshop_cb_vote_set_res
 {
@@ -71,7 +71,7 @@ typedef struct libresteam_wshop_cb_vote_set_res
     uint32_t eres;
     uint8_t vote_up;
     uint8_t pudding[3];
-} LDG_PACKED libresteam_wshop_cb_vote_set_res_t;
+} libresteam_wshop_cb_vote_set_res_t;
 
 typedef struct libresteam_wshop_cb_vote_get_res
 {
@@ -81,17 +81,17 @@ typedef struct libresteam_wshop_cb_vote_get_res
     uint8_t voted_down;
     uint8_t vote_skipped;
     uint8_t pudding[1];
-} LDG_PACKED libresteam_wshop_cb_vote_get_res_t;
+} libresteam_wshop_cb_vote_get_res_t;
 
 typedef struct libresteam_wshop_cb_playtime_res
 {
     uint32_t eres;
-} LDG_PACKED libresteam_wshop_cb_playtime_res_t;
+} libresteam_wshop_cb_playtime_res_t;
 
 typedef struct libresteam_wshop_cb_subscribed_list_changed
 {
     uint32_t app;
-} LDG_PACKED libresteam_wshop_cb_subscribed_list_changed_t;
+} libresteam_wshop_cb_subscribed_list_changed_t;
 
 typedef struct libresteam_wshop_cb_eula_status
 {
@@ -102,7 +102,7 @@ typedef struct libresteam_wshop_cb_eula_status
     uint8_t accepted;
     uint8_t needs_action;
     uint8_t pudding[2];
-} LDG_PACKED libresteam_wshop_cb_eula_status_t;
+} libresteam_wshop_cb_eula_status_t;
 
 #include <libresteam/wshop/cb_pform.h>
 

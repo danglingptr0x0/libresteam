@@ -19,7 +19,7 @@ static uint32_t steam_music_slot_get(const libresteam_steam_t *steam, uint32_t m
     return ldg_cpp_slot_get(&steam->music_desc, method_idx, out);
 }
 
-static uint32_t steam_music_void_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt)
+static uint32_t steam_music_void_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt)
 {
     libresteam_steam_t *steam = (libresteam_steam_t *)ctx;
     uint32_t slot = 0;
@@ -165,10 +165,10 @@ static uint32_t steam_music_next_play(void *ctx)
 
 static uint32_t steam_music_vol_set(void *ctx, libresteam_fp32_t vol)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .fp32 = vol, .kind = LDG_CPP_ARG_KIND_FP32 };
+    arg[cunt] = (ldg_cpp_argument_t) { .fp32 = vol, .kind = LDG_CPP_ARGUMENT_KIND_FP32 };
     cunt++;
 
     return steam_music_void_call(ctx, LIBRESTEAM_STEAM_MUSIC_VOL_SET, arg, cunt);

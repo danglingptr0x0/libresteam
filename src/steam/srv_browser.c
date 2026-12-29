@@ -200,7 +200,7 @@ static uint32_t steam_srv_browser_tgt_get(void *ctx, uint32_t iface, uint32_t me
     return ldg_cpp_slot_get(&steam->matchmaking_srvs_desc, method_idx, slot_out);
 }
 
-static uint32_t steam_srv_browser_void_call(void *ctx, uint32_t iface, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt)
+static uint32_t steam_srv_browser_void_call(void *ctx, uint32_t iface, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt)
 {
     void *obj = 0x0;
     uint32_t slot = 0;
@@ -212,7 +212,7 @@ static uint32_t steam_srv_browser_void_call(void *ctx, uint32_t iface, uint32_t 
     return ldg_cpp_void_call(obj, slot, arg, arg_cunt);
 }
 
-static uint32_t steam_srv_browser_flag_call(void *ctx, uint32_t iface, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint8_t *out)
+static uint32_t steam_srv_browser_flag_call(void *ctx, uint32_t iface, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint8_t *out)
 {
     void *obj = 0x0;
     uint32_t slot = 0;
@@ -232,7 +232,7 @@ static uint32_t steam_srv_browser_flag_call(void *ctx, uint32_t iface, uint32_t 
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_srv_browser_u32_call(void *ctx, uint32_t iface, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint32_t *out)
+static uint32_t steam_srv_browser_u32_call(void *ctx, uint32_t iface, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint32_t *out)
 {
     void *obj = 0x0;
     uint32_t slot = 0;
@@ -246,7 +246,7 @@ static uint32_t steam_srv_browser_u32_call(void *ctx, uint32_t iface, uint32_t m
     return ldg_cpp_uint32_call(obj, slot, arg, arg_cunt, out);
 }
 
-static uint32_t steam_srv_browser_u64_call(void *ctx, uint32_t iface, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint64_t *out)
+static uint32_t steam_srv_browser_u64_call(void *ctx, uint32_t iface, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint64_t *out)
 {
     void *obj = 0x0;
     uint32_t slot = 0;
@@ -354,7 +354,7 @@ static uint32_t steam_srv_browser_list_req(void *ctx, libresteam_srv_browser_lis
 {
     libresteam_steam_t *steam = (libresteam_steam_t *)ctx;
     libresteam_steam_srv_browser_list_slot_t *slot = 0x0;
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint64_t req = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -376,17 +376,17 @@ static uint32_t steam_srv_browser_list_req(void *ctx, libresteam_srv_browser_lis
     slot->req = 0x0;
     slot->in_use = LDG_TRUTH_TRUE;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = app, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = app, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
     if (type != LIBRESTEAM_SRV_BROWSER_LIST_TYPE_LAN)
     {
-        arg[cunt] = (ldg_cpp_arg_t) { .ptr = filter, .kind = LDG_CPP_ARG_KIND_PTR };
+        arg[cunt] = (ldg_cpp_argument_t) { .ptr = filter, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
         cunt++;
-        arg[cunt] = (ldg_cpp_arg_t) { .val = filter_cunt, .kind = LDG_CPP_ARG_KIND_INT };
+        arg[cunt] = (ldg_cpp_argument_t) { .val = filter_cunt, .kind = LDG_CPP_ARGUMENT_KIND_INT };
         cunt++;
     }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = slot, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = slot, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_srv_browser_u64_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_INTERNET_REQ + (uint32_t)type, arg, cunt, &req);
@@ -407,14 +407,14 @@ static uint32_t steam_srv_browser_list_req(void *ctx, libresteam_srv_browser_lis
 static uint32_t steam_srv_browser_req_release(void *ctx, void *req)
 {
     libresteam_steam_t *steam = (libresteam_steam_t *)ctx;
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t idx = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
     if (LDG_UNLIKELY(!steam || !req)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = req, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = req, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_srv_browser_void_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_REQ_RELEASE, arg, cunt);
@@ -432,7 +432,7 @@ static uint32_t steam_srv_browser_req_release(void *ctx, void *req)
 
 static uint32_t steam_srv_browser_srv_details_get(void *ctx, void *req, uint32_t srv_idx, const libresteam_srv_browser_item_t **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint64_t item = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -443,9 +443,9 @@ static uint32_t steam_srv_browser_srv_details_get(void *ctx, void *req, uint32_t
 
     if (LDG_UNLIKELY(!req)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = req, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = req, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = srv_idx, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = srv_idx, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_srv_browser_u64_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_SRV_DETAILS_GET, arg, cunt, &item);
@@ -460,12 +460,12 @@ static uint32_t steam_srv_browser_srv_details_get(void *ctx, void *req, uint32_t
 
 static uint32_t steam_srv_browser_query_cancel(void *ctx, void *req)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!req)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = req, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = req, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_srv_browser_void_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_QUERY_CANCEL, arg, cunt);
@@ -473,12 +473,12 @@ static uint32_t steam_srv_browser_query_cancel(void *ctx, void *req)
 
 static uint32_t steam_srv_browser_query_refresh(void *ctx, void *req)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!req)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = req, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = req, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_srv_browser_void_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_QUERY_REFRESH, arg, cunt);
@@ -486,7 +486,7 @@ static uint32_t steam_srv_browser_query_refresh(void *ctx, void *req)
 
 static uint32_t steam_srv_browser_refreshing_get(void *ctx, void *req, uint8_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -495,7 +495,7 @@ static uint32_t steam_srv_browser_refreshing_get(void *ctx, void *req, uint8_t *
 
     if (LDG_UNLIKELY(!req)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = req, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = req, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_srv_browser_flag_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_REFRESHING_GET, arg, cunt, out);
@@ -503,7 +503,7 @@ static uint32_t steam_srv_browser_refreshing_get(void *ctx, void *req, uint8_t *
 
 static uint32_t steam_srv_browser_srv_cunt_get(void *ctx, void *req, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
@@ -513,7 +513,7 @@ static uint32_t steam_srv_browser_srv_cunt_get(void *ctx, void *req, uint32_t *o
 
     if (LDG_UNLIKELY(!req)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = req, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = req, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_srv_browser_u32_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_SRV_CUNT_GET, arg, cunt, out);
@@ -530,14 +530,14 @@ static uint32_t steam_srv_browser_srv_cunt_get(void *ctx, void *req, uint32_t *o
 
 static uint32_t steam_srv_browser_srv_refresh(void *ctx, void *req, uint32_t srv_idx)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!req)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = req, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = req, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = srv_idx, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = srv_idx, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_srv_browser_void_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_SRV_REFRESH, arg, cunt);
@@ -545,17 +545,17 @@ static uint32_t steam_srv_browser_srv_refresh(void *ctx, void *req, uint32_t srv
 
 static uint32_t steam_srv_browser_srv_query_start(void *ctx, uint32_t method_idx, uint32_t ip, uint16_t port, void *adapter, uint32_t *query_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
     *query_out = LIBRESTEAM_SRV_BROWSER_QUERY_INVALID;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = ip, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = ip, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = port, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = port, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = adapter, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = adapter, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_srv_browser_u32_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, method_idx, arg, cunt, query_out);
@@ -681,7 +681,7 @@ static uint32_t steam_srv_browser_rule_req(void *ctx, uint32_t ip, uint16_t port
 static uint32_t steam_srv_browser_srv_query_cancel(void *ctx, uint32_t query)
 {
     libresteam_steam_t *steam = (libresteam_steam_t *)ctx;
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
@@ -689,7 +689,7 @@ static uint32_t steam_srv_browser_srv_query_cancel(void *ctx, uint32_t query)
 
     if (LDG_UNLIKELY(query == LIBRESTEAM_SRV_BROWSER_QUERY_INVALID)) { return LDG_ERR_FUNC_ARG_INVALID; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = query, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = query, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_srv_browser_void_call(ctx, STEAM_SRV_BROWSER_IFACE_SRVS, LIBRESTEAM_STEAM_MATCHMAKING_SRVS_SRV_QUERY_CANCEL, arg, cunt);
@@ -722,7 +722,7 @@ static uint32_t steam_srv_browser_favorite_cunt_get(void *ctx, uint32_t *out)
 
 static uint32_t steam_srv_browser_favorite_get(void *ctx, uint32_t idx, uint32_t *app_out, uint32_t *ip_out, uint16_t *conn_port_out, uint16_t *query_port_out, uint32_t *flags_out, uint32_t *time_last_played_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
     uint8_t found = LDG_TRUTH_FALSE;
@@ -736,19 +736,19 @@ static uint32_t steam_srv_browser_favorite_get(void *ctx, uint32_t idx, uint32_t
     *flags_out = 0;
     *time_last_played_out = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = idx, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = idx, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = app_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = app_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = ip_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = ip_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = conn_port_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = conn_port_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = query_port_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = query_port_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = flags_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = flags_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = time_last_played_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = time_last_played_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_srv_browser_flag_call(ctx, STEAM_SRV_BROWSER_IFACE_MATCHMAKING, LIBRESTEAM_STEAM_MATCHMAKING_FAVORITE_GET, arg, cunt, &found);
@@ -761,7 +761,7 @@ static uint32_t steam_srv_browser_favorite_get(void *ctx, uint32_t idx, uint32_t
 
 static uint32_t steam_srv_browser_favorite_add(void *ctx, uint32_t app, uint32_t ip, uint16_t conn_port, uint16_t query_port, uint32_t flags, uint32_t time_last_played, uint32_t *idx_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
@@ -769,17 +769,17 @@ static uint32_t steam_srv_browser_favorite_add(void *ctx, uint32_t app, uint32_t
 
     *idx_out = UINT32_MAX;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = app, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = app, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = ip, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = ip, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = conn_port, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = conn_port, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = query_port, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = query_port, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = flags, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = flags, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = time_last_played, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = time_last_played, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_srv_browser_u32_call(ctx, STEAM_SRV_BROWSER_IFACE_MATCHMAKING, LIBRESTEAM_STEAM_MATCHMAKING_FAVORITE_ADD, arg, cunt, idx_out);
@@ -800,22 +800,22 @@ static uint32_t steam_srv_browser_favorite_add(void *ctx, uint32_t app, uint32_t
 
 static uint32_t steam_srv_browser_favorite_remove(void *ctx, uint32_t app, uint32_t ip, uint16_t conn_port, uint16_t query_port, uint32_t flags, uint8_t *removed_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!removed_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
     *removed_out = LDG_TRUTH_FALSE;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = app, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = app, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = ip, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = ip, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = conn_port, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = conn_port, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = query_port, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = query_port, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = flags, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = flags, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_srv_browser_flag_call(ctx, STEAM_SRV_BROWSER_IFACE_MATCHMAKING, LIBRESTEAM_STEAM_MATCHMAKING_FAVORITE_REMOVE, arg, cunt, removed_out);

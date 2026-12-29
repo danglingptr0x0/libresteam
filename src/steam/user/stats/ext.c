@@ -38,7 +38,7 @@ static uint32_t steam_user_stats_ext_slot_get(void *ctx, uint32_t method_idx, li
     return ldg_cpp_slot_get(&steam->user_stats_desc, method_idx, slot_out);
 }
 
-static uint32_t steam_user_stats_ext_bool_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint32_t err)
+static uint32_t steam_user_stats_ext_bool_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint32_t err)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -56,7 +56,7 @@ static uint32_t steam_user_stats_ext_bool_call(void *ctx, uint32_t method_idx, c
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_user_stats_ext_u32_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint32_t *out)
+static uint32_t steam_user_stats_ext_u32_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint32_t *out)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -72,7 +72,7 @@ static uint32_t steam_user_stats_ext_u32_call(void *ctx, uint32_t method_idx, co
     return ldg_cpp_uint32_call(steam->user_stats, slot, arg, arg_cunt, out);
 }
 
-static uint32_t steam_user_stats_ext_cunt_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint32_t *out)
+static uint32_t steam_user_stats_ext_cunt_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint32_t *out)
 {
     uint32_t res = LDG_ERR_AOK;
 
@@ -88,7 +88,7 @@ static uint32_t steam_user_stats_ext_cunt_call(void *ctx, uint32_t method_idx, c
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_user_stats_ext_call_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint64_t *out)
+static uint32_t steam_user_stats_ext_call_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint64_t *out)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -109,7 +109,7 @@ static uint32_t steam_user_stats_ext_call_call(void *ctx, uint32_t method_idx, c
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_user_stats_ext_str_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, const char **out)
+static uint32_t steam_user_stats_ext_str_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, const char **out)
 {
     libresteam_steam_t *steam = 0x0;
     uint64_t str = 0;
@@ -135,13 +135,13 @@ static uint32_t steam_user_stats_ext_str_call(void *ctx, uint32_t method_idx, co
 
 static uint32_t steam_user_stats_ext_achievement_icon_get(void *ctx, const char *name, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_stats_ext_u32_call(ctx, LIBRESTEAM_STEAM_USER_STATS_ACHIEVEMENT_ICON_GET, arg, cunt, out);
@@ -154,14 +154,14 @@ static uint32_t steam_user_stats_ext_achievement_icon_get(void *ctx, const char 
 
 static uint32_t steam_user_stats_ext_achievement_display_attr_get(void *ctx, const char *name, const char *key, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!name || !key)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = key, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = key, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_user_stats_ext_str_call(ctx, LIBRESTEAM_STEAM_USER_STATS_ACHIEVEMENT_DISPLAY_ATTR_GET, arg, cunt, out);
@@ -169,10 +169,10 @@ static uint32_t steam_user_stats_ext_achievement_display_attr_get(void *ctx, con
 
 static uint32_t steam_user_stats_ext_user_stats_req(void *ctx, libresteam_steam_id_t id, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_user_stats_ext_call_call(ctx, LIBRESTEAM_STEAM_USER_STATS_USER_STATS_REQ, arg, cunt, call_out);
@@ -180,7 +180,7 @@ static uint32_t steam_user_stats_ext_user_stats_req(void *ctx, libresteam_steam_
 
 static uint32_t steam_user_stats_ext_user_stat_int_get(void *ctx, libresteam_steam_id_t id, const char *name, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -189,11 +189,11 @@ static uint32_t steam_user_stats_ext_user_stat_int_get(void *ctx, libresteam_ste
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_USER_STAT_INT_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -201,7 +201,7 @@ static uint32_t steam_user_stats_ext_user_stat_int_get(void *ctx, libresteam_ste
 
 static uint32_t steam_user_stats_ext_user_stat_fp64_get(void *ctx, libresteam_steam_id_t id, const char *name, double *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     libresteam_fp32_t stat = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -212,11 +212,11 @@ static uint32_t steam_user_stats_ext_user_stat_fp64_get(void *ctx, libresteam_st
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &stat, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &stat, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_USER_STAT_FP32_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -229,7 +229,7 @@ static uint32_t steam_user_stats_ext_user_stat_fp64_get(void *ctx, libresteam_st
 
 static uint32_t steam_user_stats_ext_user_achievement_get(void *ctx, libresteam_steam_id_t id, const char *name, uint8_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint8_t achieved = LDG_TRUTH_FALSE;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -240,11 +240,11 @@ static uint32_t steam_user_stats_ext_user_achievement_get(void *ctx, libresteam_
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &achieved, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &achieved, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_USER_ACHIEVEMENT_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -257,7 +257,7 @@ static uint32_t steam_user_stats_ext_user_achievement_get(void *ctx, libresteam_
 
 static uint32_t steam_user_stats_ext_user_achievement_unlock_time_get(void *ctx, libresteam_steam_id_t id, const char *name, uint8_t *achieved_out, uint32_t *time_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint8_t achieved = LDG_TRUTH_FALSE;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -269,13 +269,13 @@ static uint32_t steam_user_stats_ext_user_achievement_unlock_time_get(void *ctx,
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = STEAM_USER_STATS_EXT_ID_SIZE, .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &achieved, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &achieved, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = time_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = time_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_USER_ACHIEVEMENT_UNLOCK_TIME_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -288,16 +288,16 @@ static uint32_t steam_user_stats_ext_user_achievement_unlock_time_get(void *ctx,
 
 static uint32_t steam_user_stats_ext_lboard_find_or_create(void *ctx, const char *name, uint32_t sort, uint32_t display, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sort, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sort, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = display, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = display, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_call_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_FIND_OR_CREATE, arg, cunt, call_out);
@@ -305,12 +305,12 @@ static uint32_t steam_user_stats_ext_lboard_find_or_create(void *ctx, const char
 
 static uint32_t steam_user_stats_ext_lboard_find(void *ctx, const char *name, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_user_stats_ext_call_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_FIND, arg, cunt, call_out);
@@ -318,10 +318,10 @@ static uint32_t steam_user_stats_ext_lboard_find(void *ctx, const char *name, ui
 
 static uint32_t steam_user_stats_ext_lboard_name_get(void *ctx, uint64_t lboard, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = lboard, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = lboard, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_str_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_NAME_GET, arg, cunt, out);
@@ -329,10 +329,10 @@ static uint32_t steam_user_stats_ext_lboard_name_get(void *ctx, uint64_t lboard,
 
 static uint32_t steam_user_stats_ext_lboard_entry_cunt_get(void *ctx, uint64_t lboard, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = lboard, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = lboard, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_cunt_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_ENTRY_CUNT_GET, arg, cunt, out);
@@ -340,10 +340,10 @@ static uint32_t steam_user_stats_ext_lboard_entry_cunt_get(void *ctx, uint64_t l
 
 static uint32_t steam_user_stats_ext_lboard_sort_get(void *ctx, uint64_t lboard, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = lboard, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = lboard, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_u32_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_SORT_GET, arg, cunt, out);
@@ -351,10 +351,10 @@ static uint32_t steam_user_stats_ext_lboard_sort_get(void *ctx, uint64_t lboard,
 
 static uint32_t steam_user_stats_ext_lboard_display_get(void *ctx, uint64_t lboard, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = lboard, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = lboard, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_u32_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_DISPLAY_GET, arg, cunt, out);
@@ -362,16 +362,16 @@ static uint32_t steam_user_stats_ext_lboard_display_get(void *ctx, uint64_t lboa
 
 static uint32_t steam_user_stats_ext_lboard_entries_download(void *ctx, uint64_t lboard, uint32_t req_type, uint32_t range_start, uint32_t range_end, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = lboard, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = lboard, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = req_type, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = req_type, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = steam_user_stats_ext_sign_extend(range_start), .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = steam_user_stats_ext_sign_extend(range_start), .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = steam_user_stats_ext_sign_extend(range_end), .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = steam_user_stats_ext_sign_extend(range_end), .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_call_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_ENTRIES_DOWNLOAD, arg, cunt, call_out);
@@ -379,16 +379,16 @@ static uint32_t steam_user_stats_ext_lboard_entries_download(void *ctx, uint64_t
 
 static uint32_t steam_user_stats_ext_lboard_entries_users_download(void *ctx, uint64_t lboard, libresteam_steam_id_t *users, uint32_t cunt_in, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!users)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = lboard, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = lboard, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = users, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = users, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cunt_in, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cunt_in, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_call_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_ENTRIES_USERS_DOWNLOAD, arg, cunt, call_out);
@@ -396,22 +396,22 @@ static uint32_t steam_user_stats_ext_lboard_entries_users_download(void *ctx, ui
 
 static uint32_t steam_user_stats_ext_lboard_downloaded_entry_get(void *ctx, uint64_t entries, uint32_t idx, libresteam_user_stats_lboard_entry_t *out, uint32_t *details, uint32_t details_max)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
     *out = (libresteam_user_stats_lboard_entry_t)LDG_STRUCT_ZERO_INIT;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = entries, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = entries, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = idx, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = idx, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = details, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = details, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = details_max, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = details_max, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_DOWNLOADED_ENTRY_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -419,18 +419,18 @@ static uint32_t steam_user_stats_ext_lboard_downloaded_entry_get(void *ctx, uint
 
 static uint32_t steam_user_stats_ext_lboard_score_upload(void *ctx, uint64_t lboard, uint32_t method, uint32_t score, const uint32_t *details, uint32_t detail_cunt, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = lboard, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = lboard, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = method, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = method, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = steam_user_stats_ext_sign_extend(score), .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = steam_user_stats_ext_sign_extend(score), .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = details, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = details, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = detail_cunt, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = detail_cunt, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_call_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_SCORE_UPLOAD, arg, cunt, call_out);
@@ -438,12 +438,12 @@ static uint32_t steam_user_stats_ext_lboard_score_upload(void *ctx, uint64_t lbo
 
 static uint32_t steam_user_stats_ext_lboard_ugc_attach(void *ctx, uint64_t lboard, uint64_t ugc, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = lboard, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = lboard, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = ugc, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = ugc, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_call_call(ctx, LIBRESTEAM_STEAM_USER_STATS_LBOARD_UGC_ATTACH, arg, cunt, call_out);
@@ -506,7 +506,7 @@ static uint32_t steam_user_stats_ext_achieved_finish(uint32_t res, uint32_t idx,
 
 static uint32_t steam_user_stats_ext_most_achieved_get(void *ctx, char *name, uint32_t cap, double *percent_out, uint8_t *achieved_out, uint32_t *idx_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     libresteam_fp32_t percent = 0;
     uint8_t achieved = LDG_TRUTH_FALSE;
     uint32_t idx = 0;
@@ -521,13 +521,13 @@ static uint32_t steam_user_stats_ext_most_achieved_get(void *ctx, char *name, ui
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &percent, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &percent, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &achieved, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &achieved, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_stats_ext_u32_call(ctx, LIBRESTEAM_STEAM_USER_STATS_MOST_ACHIEVED_GET, arg, cunt, &idx);
@@ -537,7 +537,7 @@ static uint32_t steam_user_stats_ext_most_achieved_get(void *ctx, char *name, ui
 
 static uint32_t steam_user_stats_ext_next_most_achieved_get(void *ctx, uint32_t previous, char *name, uint32_t cap, double *percent_out, uint8_t *achieved_out, uint32_t *idx_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     libresteam_fp32_t percent = 0;
     uint8_t achieved = LDG_TRUTH_FALSE;
     uint32_t idx = 0;
@@ -552,15 +552,15 @@ static uint32_t steam_user_stats_ext_next_most_achieved_get(void *ctx, uint32_t 
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = steam_user_stats_ext_sign_extend(previous), .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = steam_user_stats_ext_sign_extend(previous), .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &percent, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &percent, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &achieved, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &achieved, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_stats_ext_u32_call(ctx, LIBRESTEAM_STEAM_USER_STATS_NEXT_MOST_ACHIEVED_GET, arg, cunt, &idx);
@@ -570,7 +570,7 @@ static uint32_t steam_user_stats_ext_next_most_achieved_get(void *ctx, uint32_t 
 
 static uint32_t steam_user_stats_ext_achievement_percent_get(void *ctx, const char *name, double *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     libresteam_fp32_t percent = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -581,9 +581,9 @@ static uint32_t steam_user_stats_ext_achievement_percent_get(void *ctx, const ch
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &percent, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &percent, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_ACHIEVEMENT_PERCENT_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -596,10 +596,10 @@ static uint32_t steam_user_stats_ext_achievement_percent_get(void *ctx, const ch
 
 static uint32_t steam_user_stats_ext_glob_stats_req(void *ctx, uint32_t history_days, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = history_days, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = history_days, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_stats_ext_call_call(ctx, LIBRESTEAM_STEAM_USER_STATS_GLOB_STATS_REQ, arg, cunt, call_out);
@@ -607,7 +607,7 @@ static uint32_t steam_user_stats_ext_glob_stats_req(void *ctx, uint32_t history_
 
 static uint32_t steam_user_stats_ext_glob_stat_int64_get(void *ctx, const char *name, uint64_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -616,9 +616,9 @@ static uint32_t steam_user_stats_ext_glob_stat_int64_get(void *ctx, const char *
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_GLOB_STAT_INT_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -626,7 +626,7 @@ static uint32_t steam_user_stats_ext_glob_stat_int64_get(void *ctx, const char *
 
 static uint32_t steam_user_stats_ext_glob_stat_fp64_get(void *ctx, const char *name, double *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -635,9 +635,9 @@ static uint32_t steam_user_stats_ext_glob_stat_fp64_get(void *ctx, const char *n
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_GLOB_STAT_FP64_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -645,7 +645,7 @@ static uint32_t steam_user_stats_ext_glob_stat_fp64_get(void *ctx, const char *n
 
 static uint32_t steam_user_stats_ext_history_call(void *ctx, uint32_t method_idx, const char *name, void *data, uint32_t byte_cap, uint32_t *cunt_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
@@ -655,11 +655,11 @@ static uint32_t steam_user_stats_ext_history_call(void *ctx, uint32_t method_idx
 
     if (LDG_UNLIKELY(!name || !data)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = data, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = data, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = byte_cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = byte_cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_user_stats_ext_cunt_call(ctx, method_idx, arg, cunt, cunt_out);
@@ -686,7 +686,7 @@ static uint32_t steam_user_stats_ext_glob_stat_history_fp64_get(void *ctx, const
 
 static uint32_t steam_user_stats_ext_progress_limit_int_get(void *ctx, const char *name, uint32_t *min_out, uint32_t *max_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!min_out || !max_out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -696,11 +696,11 @@ static uint32_t steam_user_stats_ext_progress_limit_int_get(void *ctx, const cha
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = min_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = min_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = max_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = max_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_PROGRESS_LIMIT_INT_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -708,7 +708,7 @@ static uint32_t steam_user_stats_ext_progress_limit_int_get(void *ctx, const cha
 
 static uint32_t steam_user_stats_ext_progress_limit_fp64_get(void *ctx, const char *name, double *min_out, double *max_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     libresteam_fp32_t min = 0;
     libresteam_fp32_t max = 0;
     uint32_t cunt = 0;
@@ -721,11 +721,11 @@ static uint32_t steam_user_stats_ext_progress_limit_fp64_get(void *ctx, const ch
 
     if (LDG_UNLIKELY(!name)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = name, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = name, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &min, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &min, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &max, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &max, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_stats_ext_bool_call(ctx, LIBRESTEAM_STEAM_USER_STATS_PROGRESS_LIMIT_FP32_GET, arg, cunt, LDG_ERR_NOT_FOUND);

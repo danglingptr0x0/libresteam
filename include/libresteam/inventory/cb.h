@@ -20,18 +20,18 @@ typedef struct libresteam_inventory_cb_res_ready
 {
     uint32_t res;
     uint32_t eres;
-} LDG_PACKED libresteam_inventory_cb_res_ready_t;
+} libresteam_inventory_cb_res_ready_t;
 
 typedef struct libresteam_inventory_cb_full_update
 {
     uint32_t res;
-} LDG_PACKED libresteam_inventory_cb_full_update_t;
+} libresteam_inventory_cb_full_update_t;
 
 typedef struct libresteam_inventory_cb_prices_res
 {
     uint32_t eres;
     char currency[LIBRESTEAM_INVENTORY_CB_CURRENCY_MAX];
-} LDG_PACKED libresteam_inventory_cb_prices_res_t;
+} libresteam_inventory_cb_prices_res_t;
 
 #include <libresteam/inventory/cb_pform.h>
 

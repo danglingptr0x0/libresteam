@@ -54,14 +54,14 @@ typedef struct libresteam_net_ip_addr
 {
     uint8_t ipv6[LIBRESTEAM_NET_IPV6_SIZE];
     uint16_t port;
-} LDG_PACKED libresteam_net_ip_addr_t;
+} libresteam_net_ip_addr_t;
 
 typedef struct libresteam_net_ident
 {
     uint32_t type;
     uint32_t size;
     uint8_t data[LIBRESTEAM_NET_IDENT_DATA_SIZE];
-} LDG_PACKED libresteam_net_ident_t;
+} libresteam_net_ident_t;
 
 typedef struct libresteam_net_conn_info
 {
@@ -78,7 +78,7 @@ typedef struct libresteam_net_conn_info
     char conn_desc[LIBRESTEAM_NET_CONN_DESC_MAX];
     uint32_t flags;
     uint32_t reserved[LIBRESTEAM_NET_CONN_INFO_RESERVED_CUNT];
-} LDG_PACKED libresteam_net_conn_info_t;
+} libresteam_net_conn_info_t;
 
 typedef struct libresteam_net_real_time_status
 {
@@ -97,7 +97,7 @@ typedef struct libresteam_net_real_time_status
     uint64_t queue_time_usec;
     uint32_t max_jitter_usec;
     uint32_t reserved[LIBRESTEAM_NET_REAL_TIME_RESERVED_CUNT];
-} LDG_PACKED libresteam_net_real_time_status_t;
+} libresteam_net_real_time_status_t;
 
 typedef struct libresteam_net_lane_status
 {
@@ -107,7 +107,7 @@ typedef struct libresteam_net_lane_status
     uint8_t pudding0[4];
     uint64_t queue_time_usec;
     uint32_t reserved[LIBRESTEAM_NET_LANE_RESERVED_CUNT];
-} LDG_PACKED libresteam_net_lane_status_t;
+} libresteam_net_lane_status_t;
 
 typedef struct libresteam_net_msg
 {
@@ -125,7 +125,7 @@ typedef struct libresteam_net_msg
     uint64_t user_data;
     uint16_t lane_idx;
     uint8_t pudding[6];
-} LDG_PACKED libresteam_net_msg_t;
+} libresteam_net_msg_t;
 
 typedef struct libresteam_net_ping_location
 {
@@ -137,13 +137,13 @@ typedef struct libresteam_net_conf_val
     uint32_t val;
     uint32_t data_type;
     uint64_t data;
-} LDG_PACKED libresteam_net_conf_val_t;
+} libresteam_net_conf_val_t;
 
 typedef struct libresteam_net_avail_status
 {
     uint32_t avail;
     char debug_msg[LIBRESTEAM_NET_DEBUG_MSG_MAX];
-} LDG_PACKED libresteam_net_avail_status_t;
+} libresteam_net_avail_status_t;
 
 typedef struct libresteam_net_relay_status
 {
@@ -152,7 +152,7 @@ typedef struct libresteam_net_relay_status
     uint32_t avail_net_conf;
     uint32_t avail_any_relay;
     char debug_msg[LIBRESTEAM_NET_DEBUG_MSG_MAX];
-} LDG_PACKED libresteam_net_relay_status_t;
+} libresteam_net_relay_status_t;
 
 typedef struct libresteam_net_fake_ip_res
 {
@@ -160,6 +160,6 @@ typedef struct libresteam_net_fake_ip_res
     libresteam_net_ident_t ident;
     uint32_t ip;
     uint16_t port[LIBRESTEAM_NET_FAKE_IP_PORT_MAX];
-} LDG_PACKED libresteam_net_fake_ip_res_t;
+} libresteam_net_fake_ip_res_t;
 
 #endif

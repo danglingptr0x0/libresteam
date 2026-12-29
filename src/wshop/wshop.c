@@ -78,7 +78,7 @@ uint32_t libresteam_wshop_query_user_create(const libresteam_backend_set_t *set,
 
     if (LDG_UNLIKELY(!query_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *query_out = LIBRESTEAM_WSHOP_HANDLE_INVALID;
+    *query_out = UINT64_MAX;
 
     res = wshop_ops_get(set, &ops, &ctx);
     if (res != LDG_ERR_AOK) { return res; }
@@ -96,7 +96,7 @@ uint32_t libresteam_wshop_query_all_page_create(const libresteam_backend_set_t *
 
     if (LDG_UNLIKELY(!query_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *query_out = LIBRESTEAM_WSHOP_HANDLE_INVALID;
+    *query_out = UINT64_MAX;
 
     res = wshop_ops_get(set, &ops, &ctx);
     if (res != LDG_ERR_AOK) { return res; }
@@ -114,7 +114,7 @@ uint32_t libresteam_wshop_query_all_cursor_create(const libresteam_backend_set_t
 
     if (LDG_UNLIKELY(!query_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *query_out = LIBRESTEAM_WSHOP_HANDLE_INVALID;
+    *query_out = UINT64_MAX;
 
     res = wshop_ops_get(set, &ops, &ctx);
     if (res != LDG_ERR_AOK) { return res; }
@@ -132,7 +132,7 @@ uint32_t libresteam_wshop_query_details_create(const libresteam_backend_set_t *s
 
     if (LDG_UNLIKELY(!query_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *query_out = LIBRESTEAM_WSHOP_HANDLE_INVALID;
+    *query_out = UINT64_MAX;
 
     res = wshop_ops_get(set, &ops, &ctx);
     if (res != LDG_ERR_AOK) { return res; }
@@ -766,7 +766,7 @@ uint32_t libresteam_wshop_item_update_start(const libresteam_backend_set_t *set,
 
     if (LDG_UNLIKELY(!update_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *update_out = LIBRESTEAM_WSHOP_HANDLE_INVALID;
+    *update_out = UINT64_MAX;
 
     res = wshop_ops_get(set, &ops, &ctx);
     if (res != LDG_ERR_AOK) { return res; }

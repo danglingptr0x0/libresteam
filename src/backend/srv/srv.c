@@ -20,7 +20,6 @@
 #include <libresteam/steam_id/steam_id.h>
 #include <libresteam/wire/wire.h>
 
-#define SRV_STR_EQUAL LDG_ARITH_ORD_EQ
 #define SRV_POOL_VAR 0U
 #define SRV_POOL_SLACK (8U * LDG_MEM_POOL_VAR_ALIGN)
 #define SRV_WAIT_SOCK_CUNT 1U
@@ -34,9 +33,9 @@ static uint8_t srv_host_loopback_is(const char *host)
 {
     uint32_t cmp = UINT32_MAX;
 
-    if (ldg_str_cmp(host, LIBRESTEAM_BACKEND_SRV_HOST_LOOPBACK_V4, LIBRESTEAM_BACKEND_SRV_HOST_MAX, &cmp) == LDG_ERR_AOK && cmp == SRV_STR_EQUAL) { return LDG_TRUTH_TRUE; }
+    if (ldg_str_cmp(host, LIBRESTEAM_BACKEND_SRV_HOST_LOOPBACK_V4, LIBRESTEAM_BACKEND_SRV_HOST_MAX, &cmp) == LDG_ERR_AOK && cmp == LDG_ARITH_ORD_EQ) { return LDG_TRUTH_TRUE; }
 
-    if (ldg_str_cmp(host, LIBRESTEAM_BACKEND_SRV_HOST_LOOPBACK_V6, LIBRESTEAM_BACKEND_SRV_HOST_MAX, &cmp) == LDG_ERR_AOK && cmp == SRV_STR_EQUAL) { return LDG_TRUTH_TRUE; }
+    if (ldg_str_cmp(host, LIBRESTEAM_BACKEND_SRV_HOST_LOOPBACK_V6, LIBRESTEAM_BACKEND_SRV_HOST_MAX, &cmp) == LDG_ERR_AOK && cmp == LDG_ARITH_ORD_EQ) { return LDG_TRUTH_TRUE; }
 
     return LDG_TRUTH_FALSE;
 }
@@ -420,7 +419,7 @@ uint32_t libresteam_backend_srv_init(libresteam_backend_srv_t *srv, const libres
     srv->app_id = conf->app_id;
     srv->push_slot_cunt = conf->push_slot_cunt;
     srv->push_slot_size = conf->push_slot_size;
-    srv->frame_cap = LIBRESTEAM_WIRE_PAYLOAD_MAX;
+    srv->frame_cap = LDG_EMIEMI_MAX_PAYLOAD;
 
     res = srv_pool_alloc(srv);
     if (res != LDG_ERR_AOK) { return srv_init_fail(srv, res); }

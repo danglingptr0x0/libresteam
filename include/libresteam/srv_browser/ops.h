@@ -13,6 +13,7 @@
 #define LIBRESTEAM_SRV_BROWSER_TAG_MAX 128U
 #define LIBRESTEAM_SRV_BROWSER_KV_MAX 256U
 #define LIBRESTEAM_SRV_BROWSER_ITEM_SIZE 372U
+#define LIBRESTEAM_SRV_BROWSER_STEAM_ID_SIZE 8U
 #define LIBRESTEAM_SRV_BROWSER_QUERY_INVALID 0xFFFFFFFFU
 
 typedef enum libresteam_srv_browser_list_type
@@ -39,7 +40,7 @@ typedef struct libresteam_srv_browser_netadr
     uint16_t conn_port;
     uint16_t query_port;
     uint32_t ip;
-} LDG_PACKED libresteam_srv_browser_netadr_t;
+} libresteam_srv_browser_netadr_t;
 
 typedef struct libresteam_srv_browser_item
 {
@@ -62,14 +63,14 @@ typedef struct libresteam_srv_browser_item
     uint32_t srv_version;
     char name[LIBRESTEAM_SRV_BROWSER_NAME_MAX];
     char tag[LIBRESTEAM_SRV_BROWSER_TAG_MAX];
-    libresteam_steam_id_t steam_id;
-} LDG_PACKED libresteam_srv_browser_item_t;
+    uint8_t steam_id[LIBRESTEAM_SRV_BROWSER_STEAM_ID_SIZE];
+} libresteam_srv_browser_item_t;
 
 typedef struct libresteam_srv_browser_kv
 {
     char key[LIBRESTEAM_SRV_BROWSER_KV_MAX];
     char val[LIBRESTEAM_SRV_BROWSER_KV_MAX];
-} LDG_PACKED libresteam_srv_browser_kv_t;
+} libresteam_srv_browser_kv_t;
 
 typedef struct libresteam_srv_browser_list_resp_ops
 {

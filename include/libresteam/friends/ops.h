@@ -59,7 +59,7 @@ typedef struct libresteam_friends_game_info
     uint16_t game_port;
     uint16_t query_port;
     libresteam_steam_id_t lobby;
-} LDG_PACKED libresteam_friends_game_info_t;
+} libresteam_friends_game_info_t;
 
 typedef struct libresteam_friends_ext_ops
 {

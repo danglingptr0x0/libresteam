@@ -127,10 +127,6 @@ endif()
 
 include("${CMAKE_CURRENT_SOURCE_DIR}/extras.cmake" OPTIONAL)
 
-if(TARGET libresteam-repl AND LIBRESTEAM_PLATFORM STREQUAL "windows")
-    target_link_libraries(libresteam-repl PRIVATE ws2_32)
-endif()
-
 install(TARGETS libresteam
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
@@ -138,4 +134,4 @@ install(TARGETS libresteam
 )
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/libresteam.pc.in" "${CMAKE_CURRENT_BINARY_DIR}/libresteam.pc" @ONLY)
 install(FILES "${CMAKE_CURRENT_BINARY_DIR}/libresteam.pc" DESTINATION "${CMAKE_INSTALL_LIBDIR}/pkgconfig")
-install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/libresteam" DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} FILES_MATCHING PATTERN "*.h")
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/libresteam" DESTINATION ${CMAKE_INSTALL_INCLUDEDIR} FILES_MATCHING PATTERN "*.h" REGEX "/include/libresteam/(shim|srv|ext|games)(/|$)" EXCLUDE)

@@ -181,7 +181,7 @@ static uint32_t steam_sym_get(libresteam_steam_t *steam)
 
 static uint32_t steam_teardown(libresteam_steam_t *steam)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t slot = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -191,9 +191,9 @@ static uint32_t steam_teardown(libresteam_steam_t *steam)
     if (steam->client && steam->user != 0)
     {
         cunt = 0;
-        arg[cunt] = (ldg_cpp_arg_t) { .val = steam->pipe, .kind = LDG_CPP_ARG_KIND_INT };
+        arg[cunt] = (ldg_cpp_argument_t) { .val = steam->pipe, .kind = LDG_CPP_ARGUMENT_KIND_INT };
         cunt++;
-        arg[cunt] = (ldg_cpp_arg_t) { .val = steam->user, .kind = LDG_CPP_ARG_KIND_INT };
+        arg[cunt] = (ldg_cpp_argument_t) { .val = steam->user, .kind = LDG_CPP_ARGUMENT_KIND_INT };
         cunt++;
         res = ldg_cpp_slot_get(&steam->client_desc, LIBRESTEAM_STEAM_CLIENT_USER_RELEASE, &slot);
         if (res == LDG_ERR_AOK) { res = ldg_cpp_void_call(steam->client, slot, arg, cunt); }
@@ -206,7 +206,7 @@ static uint32_t steam_teardown(libresteam_steam_t *steam)
     if (steam->client && steam->pipe != 0)
     {
         cunt = 0;
-        arg[cunt] = (ldg_cpp_arg_t) { .val = steam->pipe, .kind = LDG_CPP_ARG_KIND_INT };
+        arg[cunt] = (ldg_cpp_argument_t) { .val = steam->pipe, .kind = LDG_CPP_ARGUMENT_KIND_INT };
         cunt++;
         res = ldg_cpp_slot_get(&steam->client_desc, LIBRESTEAM_STEAM_CLIENT_PIPE_RELEASE, &slot);
         if (res == LDG_ERR_AOK) { res = ldg_cpp_uint8_call(steam->client, slot, arg, cunt, &released); }
@@ -262,7 +262,7 @@ static uint32_t steam_init_fail(libresteam_steam_t *steam, uint32_t err)
 
 static uint32_t steam_iface_get(libresteam_steam_t *steam, uint32_t method_idx, const char *version, void **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint64_t iface = 0;
     uint32_t slot = 0;
     uint32_t cunt = 0;
@@ -270,11 +270,11 @@ static uint32_t steam_iface_get(libresteam_steam_t *steam, uint32_t method_idx, 
 
     *out = 0x0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = steam->user, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = steam->user, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = steam->pipe, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = steam->pipe, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = version, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = version, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = ldg_cpp_slot_get(&steam->client_desc, method_idx, &slot);
@@ -292,7 +292,7 @@ static uint32_t steam_iface_get(libresteam_steam_t *steam, uint32_t method_idx, 
 
 static uint32_t steam_pipe_iface_get(libresteam_steam_t *steam, uint32_t method_idx, const char *version, void **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint64_t iface = 0;
     uint32_t slot = 0;
     uint32_t cunt = 0;
@@ -300,9 +300,9 @@ static uint32_t steam_pipe_iface_get(libresteam_steam_t *steam, uint32_t method_
 
     *out = 0x0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = steam->pipe, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = steam->pipe, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = version, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = version, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = ldg_cpp_slot_get(&steam->client_desc, method_idx, &slot);
@@ -381,7 +381,7 @@ static uint32_t steam_cb_last_free(void *ctx)
 
 uint32_t libresteam_steam_init(libresteam_steam_t *steam, const libresteam_steam_conf_t *conf, libresteam_backend_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t create_code = 0;
     uint32_t slot = 0;
     uint32_t cunt = 0;
@@ -419,7 +419,7 @@ uint32_t libresteam_steam_init(libresteam_steam_t *steam, const libresteam_steam
     if (steam->pipe == 0) { return steam_init_fail(steam, LDG_ERR_NET_CONN); }
 
     cunt = 0;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = steam->pipe, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = steam->pipe, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
     res = ldg_cpp_slot_get(&steam->client_desc, LIBRESTEAM_STEAM_CLIENT_GLOB_USER_CONN, &slot);
     if (res == LDG_ERR_AOK) { res = ldg_cpp_uint32_call(steam->client, slot, arg, cunt, &steam->user); }

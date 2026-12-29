@@ -42,13 +42,13 @@ typedef struct libresteam_wshop_details
     uint32_t child_cunt;
     uint8_t pudding2[4];
     uint64_t total_files_size;
-} LDG_PACKED libresteam_wshop_details_t;
+} libresteam_wshop_details_t;
 
 typedef struct libresteam_wshop_str_arr
 {
     const char **str;
     uint32_t cunt;
     uint8_t pudding[4];
-} LDG_PACKED libresteam_wshop_str_arr_t;
+} libresteam_wshop_str_arr_t;
 
 #endif

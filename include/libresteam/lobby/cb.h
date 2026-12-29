@@ -24,20 +24,20 @@ typedef struct libresteam_lobby_cb_join_req
 {
     libresteam_steam_id_t lobby;
     libresteam_steam_id_t friend_id;
-} LDG_PACKED libresteam_lobby_cb_join_req_t;
+} libresteam_lobby_cb_join_req_t;
 
 typedef struct libresteam_lobby_cb_rich_presence_join_req
 {
     libresteam_steam_id_t friend_id;
     char connect[LIBRESTEAM_LOBBY_CB_CONNECT_MAX];
-} LDG_PACKED libresteam_lobby_cb_rich_presence_join_req_t;
+} libresteam_lobby_cb_rich_presence_join_req_t;
 
 typedef struct libresteam_lobby_cb_invite
 {
     libresteam_steam_id_t user;
     libresteam_steam_id_t lobby;
     uint64_t game_id;
-} LDG_PACKED libresteam_lobby_cb_invite_t;
+} libresteam_lobby_cb_invite_t;
 
 typedef struct libresteam_lobby_cb_chat_msg
 {
@@ -46,7 +46,7 @@ typedef struct libresteam_lobby_cb_chat_msg
     uint8_t entry_type;
     uint8_t pudding0[3];
     uint32_t chat_id;
-} LDG_PACKED libresteam_lobby_cb_chat_msg_t;
+} libresteam_lobby_cb_chat_msg_t;
 
 typedef struct libresteam_lobby_cb_game_created
 {
@@ -55,11 +55,11 @@ typedef struct libresteam_lobby_cb_game_created
     uint32_t ip;
     uint16_t port;
     uint8_t pudding[2];
-} LDG_PACKED libresteam_lobby_cb_game_created_t;
+} libresteam_lobby_cb_game_created_t;
 
 typedef struct libresteam_lobby_cb_match_list
 {
     uint32_t lobby_cunt;
-} LDG_PACKED libresteam_lobby_cb_match_list_t;
+} libresteam_lobby_cb_match_list_t;
 
 #endif

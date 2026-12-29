@@ -42,13 +42,13 @@ typedef struct libresteam_steam_id_comp
     uint32_t inst : 20;
     uint32_t account_type : 4;
     uint32_t universe : 8;
-} LDG_PACKED libresteam_steam_id_comp_t;
+} libresteam_steam_id_comp_t;
 
 typedef union libresteam_steam_id
 {
     libresteam_steam_id_comp_t comp;
     uint64_t all;
-} LDG_PACKED libresteam_steam_id_t;
+} libresteam_steam_id_t;
 
 LDG_EXPORT uint32_t libresteam_steam_id_set(libresteam_steam_id_t *id, uint32_t account, libresteam_steam_id_universe_t universe, libresteam_steam_id_account_type_t account_type);
 LDG_EXPORT uint32_t libresteam_steam_id_inst_set(libresteam_steam_id_t *id, uint32_t account, uint32_t inst, libresteam_steam_id_universe_t universe, libresteam_steam_id_account_type_t account_type);

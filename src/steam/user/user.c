@@ -30,7 +30,7 @@ static uint32_t steam_user_slot_get(void *ctx, uint32_t method_idx, libresteam_s
     return ldg_cpp_slot_get(&steam->user_desc, method_idx, slot_out);
 }
 
-static uint32_t steam_user_void_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt)
+static uint32_t steam_user_void_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -42,7 +42,7 @@ static uint32_t steam_user_void_call(void *ctx, uint32_t method_idx, const ldg_c
     return ldg_cpp_void_call(steam->user_iface, slot, arg, arg_cunt);
 }
 
-static uint32_t steam_user_flag_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint8_t *out)
+static uint32_t steam_user_flag_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint8_t *out)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -64,7 +64,7 @@ static uint32_t steam_user_flag_call(void *ctx, uint32_t method_idx, const ldg_c
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_user_u32_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint32_t *out)
+static uint32_t steam_user_u32_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint32_t *out)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -80,7 +80,7 @@ static uint32_t steam_user_u32_call(void *ctx, uint32_t method_idx, const ldg_cp
     return ldg_cpp_uint32_call(steam->user_iface, slot, arg, arg_cunt, out);
 }
 
-static uint32_t steam_user_call_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint64_t *out)
+static uint32_t steam_user_call_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint64_t *out)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -141,7 +141,7 @@ static uint32_t steam_user_logged_on_get(void *ctx, uint8_t *out)
 
 static uint32_t steam_user_game_conn_initiate(void *ctx, void *blob, uint32_t cap, libresteam_steam_id_t srv, uint32_t ip, uint16_t port, uint8_t secure, uint32_t *len_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t len = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -150,17 +150,17 @@ static uint32_t steam_user_game_conn_initiate(void *ctx, void *blob, uint32_t ca
 
     *len_out = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = blob, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = blob, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &srv, .size = (uint32_t)sizeof(srv), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &srv, .size = (uint32_t)sizeof(srv), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = ip, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = ip, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = port, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = port, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = secure == LDG_TRUTH_TRUE ? LDG_TRUTH_TRUE : LDG_TRUTH_FALSE, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = secure == LDG_TRUTH_TRUE ? LDG_TRUTH_TRUE : LDG_TRUTH_FALSE, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_GAME_CONN_INITIATE, arg, cunt, &len);
@@ -175,12 +175,12 @@ static uint32_t steam_user_game_conn_initiate(void *ctx, void *blob, uint32_t ca
 
 static uint32_t steam_user_game_conn_terminate(void *ctx, uint32_t ip, uint16_t port)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = ip, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = ip, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = port, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = port, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_void_call(ctx, LIBRESTEAM_STEAM_USER_GAME_CONN_TERMINATE, arg, cunt);
@@ -188,14 +188,14 @@ static uint32_t steam_user_game_conn_terminate(void *ctx, uint32_t ip, uint16_t 
 
 static uint32_t steam_user_app_usage_track(void *ctx, uint64_t game_id, uint32_t event, const char *extra)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &game_id, .size = (uint32_t)sizeof(game_id), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &game_id, .size = (uint32_t)sizeof(game_id), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = event, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = event, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = extra ? extra : "", .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = extra ? extra : "", .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_user_void_call(ctx, LIBRESTEAM_STEAM_USER_APP_USAGE_TRACK, arg, cunt);
@@ -203,14 +203,14 @@ static uint32_t steam_user_app_usage_track(void *ctx, uint64_t game_id, uint32_t
 
 static uint32_t steam_user_data_dir_get(void *ctx, char *buff, uint32_t cap)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
     uint8_t flag = LDG_TRUTH_FALSE;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = buff, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = buff, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_user_flag_call(ctx, LIBRESTEAM_STEAM_USER_DATA_DIR_GET, arg, cunt, &flag);
@@ -247,14 +247,14 @@ static uint32_t steam_user_voice_record_stop(void *ctx)
 
 static uint32_t steam_user_voice_avail_get(void *ctx, uint32_t *compressed_out, uint32_t *eres_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = compressed_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = compressed_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = 0x0, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = 0x0, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = STEAM_USER_DEPRECATED_NONE, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = STEAM_USER_DEPRECATED_NONE, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_VOICE_AVAIL_GET, arg, cunt, eres_out);
@@ -262,26 +262,26 @@ static uint32_t steam_user_voice_avail_get(void *ctx, uint32_t *compressed_out, 
 
 static uint32_t steam_user_voice_get(void *ctx, void *buff, uint32_t cap, uint32_t *len_out, uint32_t *eres_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = LDG_TRUTH_TRUE, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = LDG_TRUTH_TRUE, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = buff, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = buff, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = len_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = len_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = LDG_TRUTH_FALSE, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = LDG_TRUTH_FALSE, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = 0x0, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = 0x0, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = STEAM_USER_DEPRECATED_NONE, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = STEAM_USER_DEPRECATED_NONE, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = 0x0, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = 0x0, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = STEAM_USER_DEPRECATED_NONE, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = STEAM_USER_DEPRECATED_NONE, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_VOICE_GET, arg, cunt, eres_out);
@@ -289,20 +289,20 @@ static uint32_t steam_user_voice_get(void *ctx, void *buff, uint32_t cap, uint32
 
 static uint32_t steam_user_voice_decompress(void *ctx, const void *src, uint32_t src_len, void *dst, uint32_t dst_cap, uint32_t *len_out, uint32_t sample_rate, uint32_t *eres_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = src, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = src, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = src_len, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = src_len, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = dst, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = dst, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = dst_cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = dst_cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = len_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = len_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sample_rate, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sample_rate, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_VOICE_DECOMPRESS, arg, cunt, eres_out);
@@ -326,17 +326,17 @@ static uint32_t steam_user_voice_sample_rate_get(void *ctx, uint32_t *out)
 
 static uint32_t steam_user_auth_sesh_tkt_get(void *ctx, void *buff, uint32_t cap, uint32_t *len_out, const libresteam_net_ident_t *remote, uint32_t *tkt_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = buff, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = buff, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = len_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = len_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = remote, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = remote, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_AUTH_SESH_TKT_GET, arg, cunt, tkt_out);
@@ -349,11 +349,11 @@ static uint32_t steam_user_auth_sesh_tkt_get(void *ctx, void *buff, uint32_t cap
 
 static uint32_t steam_user_auth_web_tkt_get(void *ctx, const char *ident, uint32_t *tkt_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = ident, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = ident, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_AUTH_WEB_TKT_GET, arg, cunt, tkt_out);
@@ -366,14 +366,14 @@ static uint32_t steam_user_auth_web_tkt_get(void *ctx, const char *ident, uint32
 
 static uint32_t steam_user_auth_sesh_begin(void *ctx, const void *tkt, uint32_t len, libresteam_steam_id_t id, uint32_t *eres_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = tkt, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = tkt, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = len, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = len, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(id), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(id), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_AUTH_SESH_BEGIN, arg, cunt, eres_out);
@@ -381,10 +381,10 @@ static uint32_t steam_user_auth_sesh_begin(void *ctx, const void *tkt, uint32_t 
 
 static uint32_t steam_user_auth_sesh_end(void *ctx, libresteam_steam_id_t id)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(id), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(id), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_user_void_call(ctx, LIBRESTEAM_STEAM_USER_AUTH_SESH_END, arg, cunt);
@@ -392,10 +392,10 @@ static uint32_t steam_user_auth_sesh_end(void *ctx, libresteam_steam_id_t id)
 
 static uint32_t steam_user_auth_tkt_cancel(void *ctx, uint32_t tkt)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = tkt, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = tkt, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_void_call(ctx, LIBRESTEAM_STEAM_USER_AUTH_TKT_CANCEL, arg, cunt);
@@ -403,12 +403,12 @@ static uint32_t steam_user_auth_tkt_cancel(void *ctx, uint32_t tkt)
 
 static uint32_t steam_user_license_has_get(void *ctx, libresteam_steam_id_t id, uint32_t app_id, uint32_t *eres_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(id), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(id), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = app_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = app_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_LICENSE_HAS_GET, arg, cunt, eres_out);
@@ -438,14 +438,14 @@ static uint32_t steam_user_behind_nat_get(void *ctx, uint8_t *out)
 
 static uint32_t steam_user_game_advertise(void *ctx, libresteam_steam_id_t srv, uint32_t ip, uint16_t port)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &srv, .size = (uint32_t)sizeof(srv), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &srv, .size = (uint32_t)sizeof(srv), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = ip, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = ip, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = port, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = port, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_void_call(ctx, LIBRESTEAM_STEAM_USER_GAME_ADVERTISE, arg, cunt);
@@ -453,12 +453,12 @@ static uint32_t steam_user_game_advertise(void *ctx, libresteam_steam_id_t srv, 
 
 static uint32_t steam_user_enc_app_tkt_req(void *ctx, const void *data, uint32_t len, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = data, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = data, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = len, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = len, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_call_call(ctx, LIBRESTEAM_STEAM_USER_ENC_APP_TKT_REQ, arg, cunt, call_out);
@@ -466,16 +466,16 @@ static uint32_t steam_user_enc_app_tkt_req(void *ctx, const void *data, uint32_t
 
 static uint32_t steam_user_enc_app_tkt_get(void *ctx, void *buff, uint32_t cap, uint32_t *len_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
     uint8_t flag = LDG_TRUTH_FALSE;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = buff, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = buff, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = len_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = len_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_user_flag_call(ctx, LIBRESTEAM_STEAM_USER_ENC_APP_TKT_GET, arg, cunt, &flag);
@@ -488,12 +488,12 @@ static uint32_t steam_user_enc_app_tkt_get(void *ctx, void *buff, uint32_t cap, 
 
 static uint32_t steam_user_badge_level_get(void *ctx, uint32_t series, uint8_t foil, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = series, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = series, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = foil == LDG_TRUTH_TRUE ? LDG_TRUTH_TRUE : LDG_TRUTH_FALSE, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = foil == LDG_TRUTH_TRUE ? LDG_TRUTH_TRUE : LDG_TRUTH_FALSE, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_u32_call(ctx, LIBRESTEAM_STEAM_USER_BADGE_LEVEL_GET, arg, cunt, out);
@@ -517,10 +517,10 @@ static uint32_t steam_user_steam_level_get(void *ctx, uint32_t *out)
 
 static uint32_t steam_user_st_auth_url_req(void *ctx, const char *redirect, uint64_t *call_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = redirect, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = redirect, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_user_call_call(ctx, LIBRESTEAM_STEAM_USER_ST_AUTH_URL_REQ, arg, cunt, call_out);
@@ -658,10 +658,10 @@ static uint32_t steam_user_duration_control_req(void *ctx, uint64_t *call_out)
 
 static uint32_t steam_user_duration_control_state_set(void *ctx, uint32_t state, uint8_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = state, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = state, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_user_flag_call(ctx, LIBRESTEAM_STEAM_USER_DURATION_CONTROL_STATE_SET, arg, cunt, out);

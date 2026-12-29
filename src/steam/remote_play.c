@@ -11,7 +11,6 @@
 
 #define STEAM_REMOTE_PLAY_ARG_NONE 0U
 #define STEAM_REMOTE_PLAY_ID_SIZE ((uint32_t)sizeof(libresteam_steam_id_t))
-#define STEAM_REMOTE_PLAY_AVATAR_PENDING UINT32_MAX
 #define STEAM_REMOTE_PLAY_NONE 0U
 
 static uint32_t steam_remote_play_slot_get(void *ctx, uint32_t method_idx, libresteam_steam_t **steam_out, uint32_t *slot_out)
@@ -30,7 +29,7 @@ static uint32_t steam_remote_play_slot_get(void *ctx, uint32_t method_idx, libre
     return ldg_cpp_slot_get(&steam->remote_play_desc, method_idx, slot_out);
 }
 
-static uint32_t steam_remote_play_u32_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint32_t *out)
+static uint32_t steam_remote_play_u32_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint32_t *out)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -46,7 +45,7 @@ static uint32_t steam_remote_play_u32_call(void *ctx, uint32_t method_idx, const
     return ldg_cpp_uint32_call(steam->remote_play, slot, arg, arg_cunt, out);
 }
 
-static uint32_t steam_remote_play_flag_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint8_t *out)
+static uint32_t steam_remote_play_flag_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint8_t *out)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -68,7 +67,7 @@ static uint32_t steam_remote_play_flag_call(void *ctx, uint32_t method_idx, cons
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_remote_play_bool_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint32_t err)
+static uint32_t steam_remote_play_bool_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint32_t err)
 {
     uint32_t res = LDG_ERR_AOK;
     uint8_t flag = LDG_TRUTH_FALSE;
@@ -81,7 +80,7 @@ static uint32_t steam_remote_play_bool_call(void *ctx, uint32_t method_idx, cons
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_remote_play_void_call(void *ctx, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt)
+static uint32_t steam_remote_play_void_call(void *ctx, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt)
 {
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
@@ -95,11 +94,11 @@ static uint32_t steam_remote_play_void_call(void *ctx, uint32_t method_idx, cons
 
 static uint32_t steam_remote_play_sesh_u32_call(void *ctx, uint32_t method_idx, uint32_t sesh_id, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_remote_play_u32_call(ctx, method_idx, arg, cunt, out);
@@ -137,10 +136,10 @@ static uint32_t steam_remote_play_sesh_id_get(void *ctx, uint32_t idx, uint32_t 
 
 static uint32_t steam_remote_play_together_get(void *ctx, uint32_t sesh_id, uint8_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_remote_play_flag_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_TOGETHER_GET, arg, cunt, out);
@@ -148,7 +147,7 @@ static uint32_t steam_remote_play_together_get(void *ctx, uint32_t sesh_id, uint
 
 static uint32_t steam_remote_play_steam_id_get(void *ctx, uint32_t sesh_id, libresteam_steam_id_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     libresteam_steam_t *steam = 0x0;
     uint32_t slot = 0;
     uint32_t cunt = 0;
@@ -161,7 +160,7 @@ static uint32_t steam_remote_play_steam_id_get(void *ctx, uint32_t sesh_id, libr
     res = steam_remote_play_slot_get(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_STEAM_ID_GET, &steam, &slot);
     if (res != LDG_ERR_AOK) { return res; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = ldg_cpp_struct_call(steam->remote_play, slot, arg, cunt, out, STEAM_REMOTE_PLAY_ID_SIZE);
@@ -211,7 +210,7 @@ static uint32_t steam_remote_play_avatar_get(void *ctx, uint32_t sesh_id, libres
     res = steam_remote_play_sesh_u32_call(ctx, method_idx, sesh_id, out);
     if (res != LDG_ERR_AOK) { return res; }
 
-    if (*out == STEAM_REMOTE_PLAY_AVATAR_PENDING)
+    if (*out == UINT32_MAX)
     {
         *out = 0;
         return LDG_ERR_AGAIN;
@@ -222,7 +221,7 @@ static uint32_t steam_remote_play_avatar_get(void *ctx, uint32_t sesh_id, libres
 
 static uint32_t steam_remote_play_client_name_get(void *ctx, uint32_t sesh_id, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     libresteam_steam_t *steam = 0x0;
     uint64_t str = 0;
     uint32_t slot = 0;
@@ -236,7 +235,7 @@ static uint32_t steam_remote_play_client_name_get(void *ctx, uint32_t sesh_id, c
     res = steam_remote_play_slot_get(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_CLIENT_NAME_GET, &steam, &slot);
     if (res != LDG_ERR_AOK) { return res; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = ldg_cpp_uint64_call(steam->remote_play, slot, arg, cunt, &str);
@@ -251,7 +250,7 @@ static uint32_t steam_remote_play_client_name_get(void *ctx, uint32_t sesh_id, c
 
 static uint32_t steam_remote_play_form_factor_get(void *ctx, uint32_t sesh_id, libresteam_remote_play_form_factor_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t factor = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -260,7 +259,7 @@ static uint32_t steam_remote_play_form_factor_get(void *ctx, uint32_t sesh_id, l
 
     *out = LIBRESTEAM_REMOTE_PLAY_FORM_FACTOR_UNKNOWN;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_remote_play_u32_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_FORM_FACTOR_GET, arg, cunt, &factor);
@@ -275,7 +274,7 @@ static uint32_t steam_remote_play_form_factor_get(void *ctx, uint32_t sesh_id, l
 
 static uint32_t steam_remote_play_client_res_get(void *ctx, uint32_t sesh_id, uint32_t *width_out, uint32_t *height_out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!width_out || !height_out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -283,11 +282,11 @@ static uint32_t steam_remote_play_client_res_get(void *ctx, uint32_t sesh_id, ui
     *width_out = 0;
     *height_out = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = width_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = width_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = height_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = height_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_remote_play_bool_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_CLIENT_RES_GET, arg, cunt, LDG_ERR_NOT_FOUND);
@@ -313,10 +312,10 @@ static uint32_t steam_remote_play_ui_show(void *ctx)
 
 static uint32_t steam_remote_play_invite_send(void *ctx, libresteam_steam_id_t friend_id)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &friend_id, .size = STEAM_REMOTE_PLAY_ID_SIZE, .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &friend_id, .size = STEAM_REMOTE_PLAY_ID_SIZE, .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_remote_play_bool_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_INVITE_SEND, arg, cunt, LDG_ERR_DENIED);
@@ -354,7 +353,7 @@ static uint32_t steam_remote_play_direct_input_disable(void *ctx)
 
 static uint32_t steam_remote_play_input_get(void *ctx, libresteam_remote_play_input_t *input, uint32_t cap, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -363,9 +362,9 @@ static uint32_t steam_remote_play_input_get(void *ctx, libresteam_remote_play_in
 
     if (LDG_UNLIKELY(!input && cap != 0)) { return LDG_ERR_FUNC_ARG_INVALID; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = input, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = input, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cap, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cap, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_remote_play_u32_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_INPUT_GET, arg, cunt, out);
@@ -373,12 +372,12 @@ static uint32_t steam_remote_play_input_get(void *ctx, libresteam_remote_play_in
 
 static uint32_t steam_remote_play_mouse_visible_set(void *ctx, uint32_t sesh_id, uint8_t visible)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = (visible == LDG_TRUTH_TRUE) ? LDG_TRUTH_TRUE : LDG_TRUTH_FALSE, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = (visible == LDG_TRUTH_TRUE) ? LDG_TRUTH_TRUE : LDG_TRUTH_FALSE, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_remote_play_void_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_MOUSE_VISIBLE_SET, arg, cunt);
@@ -386,14 +385,14 @@ static uint32_t steam_remote_play_mouse_visible_set(void *ctx, uint32_t sesh_id,
 
 static uint32_t steam_remote_play_mouse_pos_set(void *ctx, uint32_t sesh_id, libresteam_fp32_t pos_x, libresteam_fp32_t pos_y)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .fp32 = pos_x, .kind = LDG_CPP_ARG_KIND_FP32 };
+    arg[cunt] = (ldg_cpp_argument_t) { .fp32 = pos_x, .kind = LDG_CPP_ARGUMENT_KIND_FP32 };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .fp32 = pos_y, .kind = LDG_CPP_ARG_KIND_FP32 };
+    arg[cunt] = (ldg_cpp_argument_t) { .fp32 = pos_y, .kind = LDG_CPP_ARGUMENT_KIND_FP32 };
     cunt++;
 
     return steam_remote_play_void_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_MOUSE_POS_SET, arg, cunt);
@@ -401,7 +400,7 @@ static uint32_t steam_remote_play_mouse_pos_set(void *ctx, uint32_t sesh_id, lib
 
 static uint32_t steam_remote_play_cursor_create(void *ctx, uint32_t width, uint32_t height, uint32_t hot_x, uint32_t hot_y, const void *bgra, uint32_t pitch, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
@@ -411,17 +410,17 @@ static uint32_t steam_remote_play_cursor_create(void *ctx, uint32_t width, uint3
 
     if (LDG_UNLIKELY(!bgra)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = width, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = width, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = height, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = height, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = hot_x, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = hot_x, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = hot_y, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = hot_y, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = bgra, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = bgra, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = pitch, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = pitch, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_remote_play_u32_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_CURSOR_CREATE, arg, cunt, out);
@@ -434,12 +433,12 @@ static uint32_t steam_remote_play_cursor_create(void *ctx, uint32_t width, uint3
 
 static uint32_t steam_remote_play_cursor_set(void *ctx, uint32_t sesh_id, uint32_t cursor_id)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = sesh_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = sesh_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = cursor_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = cursor_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_remote_play_void_call(ctx, LIBRESTEAM_STEAM_REMOTE_PLAY_CURSOR_SET, arg, cunt);

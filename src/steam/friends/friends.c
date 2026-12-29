@@ -21,7 +21,7 @@ static uint32_t steam_friends_slot_get(const libresteam_steam_t *steam, uint32_t
     return ldg_cpp_slot_get(&steam->friends_desc, method_idx, out);
 }
 
-static uint32_t steam_friends_str_call(libresteam_steam_t *steam, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, const char **out)
+static uint32_t steam_friends_str_call(libresteam_steam_t *steam, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, const char **out)
 {
     uint64_t str = 0;
     uint32_t slot = 0;
@@ -40,7 +40,7 @@ static uint32_t steam_friends_str_call(libresteam_steam_t *steam, uint32_t metho
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_friends_cunt_call(libresteam_steam_t *steam, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, uint32_t *out)
+static uint32_t steam_friends_cunt_call(libresteam_steam_t *steam, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, uint32_t *out)
 {
     uint32_t slot = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -60,7 +60,7 @@ static uint32_t steam_friends_cunt_call(libresteam_steam_t *steam, uint32_t meth
     return LDG_ERR_AOK;
 }
 
-static uint32_t steam_friends_void_call(libresteam_steam_t *steam, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt)
+static uint32_t steam_friends_void_call(libresteam_steam_t *steam, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt)
 {
     uint32_t slot = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -71,7 +71,7 @@ static uint32_t steam_friends_void_call(libresteam_steam_t *steam, uint32_t meth
     return ldg_cpp_void_call(steam->friends, slot, arg, arg_cunt);
 }
 
-static uint32_t steam_friends_persona_state_call(libresteam_steam_t *steam, uint32_t method_idx, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, libresteam_friends_persona_state_t *out)
+static uint32_t steam_friends_persona_state_call(libresteam_steam_t *steam, uint32_t method_idx, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, libresteam_friends_persona_state_t *out)
 {
     uint32_t state = 0;
     uint32_t slot = 0;
@@ -92,7 +92,7 @@ static uint32_t steam_friends_persona_state_call(libresteam_steam_t *steam, uint
 
 static uint32_t steam_friends_persona_name_get(void *ctx, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -106,7 +106,7 @@ static uint32_t steam_friends_persona_name_get(void *ctx, const char **out)
 
 static uint32_t steam_friends_persona_state_get(void *ctx, libresteam_friends_persona_state_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -120,7 +120,7 @@ static uint32_t steam_friends_persona_state_get(void *ctx, libresteam_friends_pe
 
 static uint32_t steam_friends_friend_cunt_get(void *ctx, uint32_t flags, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -129,7 +129,7 @@ static uint32_t steam_friends_friend_cunt_get(void *ctx, uint32_t flags, uint32_
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = flags, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = flags, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_friends_cunt_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_FRIENDS_FRIEND_CUNT_GET, arg, cunt, out);
@@ -138,7 +138,7 @@ static uint32_t steam_friends_friend_cunt_get(void *ctx, uint32_t flags, uint32_
 static uint32_t steam_friends_friend_get(void *ctx, uint32_t idx, uint32_t flags, libresteam_steam_id_t *out)
 {
     libresteam_steam_t *steam = 0x0;
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t slot = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -151,9 +151,9 @@ static uint32_t steam_friends_friend_get(void *ctx, uint32_t idx, uint32_t flags
 
     steam = (libresteam_steam_t *)ctx;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = idx, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = idx, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = flags, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = flags, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     res = steam_friends_slot_get(steam, LIBRESTEAM_STEAM_FRIENDS_FRIEND_GET, &slot);
@@ -165,7 +165,7 @@ static uint32_t steam_friends_friend_get(void *ctx, uint32_t idx, uint32_t flags
 static uint32_t steam_friends_friend_rel_get(void *ctx, libresteam_steam_id_t id, libresteam_friends_rel_t *out)
 {
     libresteam_steam_t *steam = 0x0;
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t rel = 0;
     uint32_t slot = 0;
     uint32_t cunt = 0;
@@ -179,7 +179,7 @@ static uint32_t steam_friends_friend_rel_get(void *ctx, libresteam_steam_id_t id
 
     steam = (libresteam_steam_t *)ctx;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     res = steam_friends_slot_get(steam, LIBRESTEAM_STEAM_FRIENDS_FRIEND_REL_GET, &slot);
@@ -197,7 +197,7 @@ static uint32_t steam_friends_friend_rel_get(void *ctx, libresteam_steam_id_t id
 
 static uint32_t steam_friends_friend_persona_state_get(void *ctx, libresteam_steam_id_t id, libresteam_friends_persona_state_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -206,7 +206,7 @@ static uint32_t steam_friends_friend_persona_state_get(void *ctx, libresteam_ste
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_friends_persona_state_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_FRIENDS_FRIEND_PERSONA_STATE_GET, arg, cunt, out);
@@ -214,7 +214,7 @@ static uint32_t steam_friends_friend_persona_state_get(void *ctx, libresteam_ste
 
 static uint32_t steam_friends_friend_persona_name_get(void *ctx, libresteam_steam_id_t id, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -223,7 +223,7 @@ static uint32_t steam_friends_friend_persona_name_get(void *ctx, libresteam_stea
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_friends_str_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_FRIENDS_FRIEND_PERSONA_NAME_GET, arg, cunt, out);
@@ -232,7 +232,7 @@ static uint32_t steam_friends_friend_persona_name_get(void *ctx, libresteam_stea
 static uint32_t steam_friends_rich_presence_set(void *ctx, const char *key, const char *val)
 {
     libresteam_steam_t *steam = 0x0;
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t slot = 0;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -242,9 +242,9 @@ static uint32_t steam_friends_rich_presence_set(void *ctx, const char *key, cons
 
     steam = (libresteam_steam_t *)ctx;
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = key, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = key, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = val, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = val, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     res = steam_friends_slot_get(steam, LIBRESTEAM_STEAM_FRIENDS_RICH_PRESENCE_SET, &slot);
@@ -260,7 +260,7 @@ static uint32_t steam_friends_rich_presence_set(void *ctx, const char *key, cons
 
 static uint32_t steam_friends_rich_presence_clear(void *ctx)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -270,7 +270,7 @@ static uint32_t steam_friends_rich_presence_clear(void *ctx)
 
 static uint32_t steam_friends_friend_rich_presence_get(void *ctx, libresteam_steam_id_t id, const char *key, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -279,9 +279,9 @@ static uint32_t steam_friends_friend_rich_presence_get(void *ctx, libresteam_ste
 
     if (LDG_UNLIKELY(!ctx || !key)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = key, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = key, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_friends_str_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_FRIENDS_FRIEND_RICH_PRESENCE_GET, arg, cunt, out);
@@ -289,7 +289,7 @@ static uint32_t steam_friends_friend_rich_presence_get(void *ctx, libresteam_ste
 
 static uint32_t steam_friends_friend_rich_presence_key_cunt_get(void *ctx, libresteam_steam_id_t id, uint32_t *out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -298,7 +298,7 @@ static uint32_t steam_friends_friend_rich_presence_key_cunt_get(void *ctx, libre
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_friends_cunt_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_FRIENDS_FRIEND_RICH_PRESENCE_KEY_CUNT_GET, arg, cunt, out);
@@ -306,7 +306,7 @@ static uint32_t steam_friends_friend_rich_presence_key_cunt_get(void *ctx, libre
 
 static uint32_t steam_friends_friend_rich_presence_key_get(void *ctx, libresteam_steam_id_t id, uint32_t idx, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -315,9 +315,9 @@ static uint32_t steam_friends_friend_rich_presence_key_get(void *ctx, libresteam
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = idx, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = idx, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_friends_str_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_FRIENDS_FRIEND_RICH_PRESENCE_KEY_GET, arg, cunt, out);
@@ -325,12 +325,12 @@ static uint32_t steam_friends_friend_rich_presence_key_get(void *ctx, libresteam
 
 static uint32_t steam_friends_friend_rich_presence_req(void *ctx, libresteam_steam_id_t id)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_friends_void_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_FRIENDS_FRIEND_RICH_PRESENCE_REQ, arg, cunt);
@@ -338,12 +338,12 @@ static uint32_t steam_friends_friend_rich_presence_req(void *ctx, libresteam_ste
 
 static uint32_t steam_friends_played_with_set(void *ctx, libresteam_steam_id_t id)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     return steam_friends_void_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_FRIENDS_PLAYED_WITH_SET, arg, cunt);
@@ -352,7 +352,7 @@ static uint32_t steam_friends_played_with_set(void *ctx, libresteam_steam_id_t i
 static uint32_t steam_friends_friend_game_played_get(void *ctx, libresteam_steam_id_t id, libresteam_friends_game_info_t *info_out, uint8_t *playing_out)
 {
     libresteam_steam_t *steam = (libresteam_steam_t *)ctx;
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t slot = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -368,15 +368,15 @@ static uint32_t steam_friends_friend_game_played_get(void *ctx, libresteam_steam
     res = steam_friends_slot_get(steam, LIBRESTEAM_STEAM_FRIENDS_FRIEND_GAME_PLAYED_GET, &slot);
     if (res != LDG_ERR_AOK) { return res; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = info_out, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = info_out, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return ldg_cpp_uint8_call(steam->friends, slot, arg, cunt, playing_out);
 }
 
-static uint32_t steam_friends_client_str_call(libresteam_steam_t *steam, uint32_t slot, const ldg_cpp_arg_t *arg, uint32_t arg_cunt, const char **out)
+static uint32_t steam_friends_client_str_call(libresteam_steam_t *steam, uint32_t slot, const ldg_cpp_argument_t *arg, uint32_t arg_cunt, const char **out)
 {
     uint64_t str = 0;
     uint32_t res = LDG_ERR_AOK;
@@ -395,7 +395,7 @@ static uint32_t steam_friends_client_str_call(libresteam_steam_t *steam, uint32_
 
 static uint32_t steam_friends_friend_app_rich_presence_get(void *ctx, libresteam_steam_id_t id, uint32_t app_id, const char *key, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -404,11 +404,11 @@ static uint32_t steam_friends_friend_app_rich_presence_get(void *ctx, libresteam
 
     if (LDG_UNLIKELY(!ctx || !key)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = app_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = app_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = key, .kind = LDG_CPP_ARG_KIND_PTR };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = key, .kind = LDG_CPP_ARGUMENT_KIND_PTR };
     cunt++;
 
     return steam_friends_client_str_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_CLIENT_FRIENDS_RICH_PRESENCE_GET, arg, cunt, out);
@@ -417,7 +417,7 @@ static uint32_t steam_friends_friend_app_rich_presence_get(void *ctx, libresteam
 static uint32_t steam_friends_friend_app_rich_presence_key_cunt_get(void *ctx, libresteam_steam_id_t id, uint32_t app_id, uint32_t *out)
 {
     libresteam_steam_t *steam = (libresteam_steam_t *)ctx;
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
     uint32_t res = LDG_ERR_AOK;
 
@@ -429,9 +429,9 @@ static uint32_t steam_friends_friend_app_rich_presence_key_cunt_get(void *ctx, l
 
     if (LDG_UNLIKELY(!steam->client_friends)) { return LDG_ERR_NOT_INIT; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = app_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = app_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
 
     res = ldg_cpp_uint32_call(steam->client_friends, LIBRESTEAM_STEAM_CLIENT_FRIENDS_RICH_PRESENCE_KEY_CUNT_GET, arg, cunt, out);
@@ -448,7 +448,7 @@ static uint32_t steam_friends_friend_app_rich_presence_key_cunt_get(void *ctx, l
 
 static uint32_t steam_friends_friend_app_rich_presence_key_get(void *ctx, libresteam_steam_id_t id, uint32_t app_id, uint32_t idx, const char **out)
 {
-    ldg_cpp_arg_t arg[LDG_CPP_ARG_MAX] = LDG_ARR_ZERO_INIT;
+    ldg_cpp_argument_t arg[LDG_CPP_ARGUMENT_MAX] = LDG_ARR_ZERO_INIT;
     uint32_t cunt = 0;
 
     if (LDG_UNLIKELY(!out)) { return LDG_ERR_FUNC_ARG_NULL; }
@@ -457,11 +457,11 @@ static uint32_t steam_friends_friend_app_rich_presence_key_get(void *ctx, libres
 
     if (LDG_UNLIKELY(!ctx)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    arg[cunt] = (ldg_cpp_arg_t) { .val = app_id, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = app_id, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARG_KIND_STRUCT };
+    arg[cunt] = (ldg_cpp_argument_t) { .ptr = &id, .size = (uint32_t)sizeof(libresteam_steam_id_t), .kind = LDG_CPP_ARGUMENT_KIND_STRUCT };
     cunt++;
-    arg[cunt] = (ldg_cpp_arg_t) { .val = idx, .kind = LDG_CPP_ARG_KIND_INT };
+    arg[cunt] = (ldg_cpp_argument_t) { .val = idx, .kind = LDG_CPP_ARGUMENT_KIND_INT };
     cunt++;
 
     return steam_friends_client_str_call((libresteam_steam_t *)ctx, LIBRESTEAM_STEAM_CLIENT_FRIENDS_RICH_PRESENCE_KEY_GET, arg, cunt, out);

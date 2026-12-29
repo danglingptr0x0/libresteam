@@ -30,7 +30,7 @@ typedef struct libresteam_wshop_cb_create_res
     uint64_t file_id;
     uint8_t legal_agreement_needed;
     uint8_t pudding[7];
-} LDG_PACKED libresteam_wshop_cb_create_res_t;
+} libresteam_wshop_cb_create_res_t;
 
 typedef struct libresteam_wshop_cb_installed
 {
@@ -39,7 +39,7 @@ typedef struct libresteam_wshop_cb_installed
     uint64_t file_id;
     uint64_t legacy_content;
     uint64_t manifest;
-} LDG_PACKED libresteam_wshop_cb_installed_t;
+} libresteam_wshop_cb_installed_t;
 
 typedef struct libresteam_wshop_cb_download_res
 {
@@ -48,7 +48,7 @@ typedef struct libresteam_wshop_cb_download_res
     uint64_t file_id;
     uint32_t eres;
     uint8_t pudding[4];
-} LDG_PACKED libresteam_wshop_cb_download_res_t;
+} libresteam_wshop_cb_download_res_t;
 
 typedef struct libresteam_wshop_cb_dependency_res
 {
@@ -56,7 +56,7 @@ typedef struct libresteam_wshop_cb_dependency_res
     uint8_t pudding[4];
     uint64_t file_id;
     uint64_t child;
-} LDG_PACKED libresteam_wshop_cb_dependency_res_t;
+} libresteam_wshop_cb_dependency_res_t;
 
 typedef struct libresteam_wshop_cb_app_dependency_res
 {
@@ -65,7 +65,7 @@ typedef struct libresteam_wshop_cb_app_dependency_res
     uint64_t file_id;
     uint32_t app;
     uint8_t pudding[4];
-} LDG_PACKED libresteam_wshop_cb_app_dependency_res_t;
+} libresteam_wshop_cb_app_dependency_res_t;
 
 typedef struct libresteam_wshop_cb_app_dependencies_res
 {
@@ -75,13 +75,13 @@ typedef struct libresteam_wshop_cb_app_dependencies_res
     uint32_t app[LIBRESTEAM_WSHOP_CB_APP_DEPENDENCY_MAX];
     uint32_t app_cunt;
     uint32_t total_app_cunt;
-} LDG_PACKED libresteam_wshop_cb_app_dependencies_res_t;
+} libresteam_wshop_cb_app_dependencies_res_t;
 
 typedef struct libresteam_wshop_cb_file_res
 {
     uint32_t eres;
     uint8_t pudding[4];
     uint64_t file_id;
-} LDG_PACKED libresteam_wshop_cb_file_res_t;
+} libresteam_wshop_cb_file_res_t;
 
 #endif

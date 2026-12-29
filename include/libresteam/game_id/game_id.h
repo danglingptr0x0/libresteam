@@ -24,13 +24,13 @@ typedef struct libresteam_game_id_comp
     uint32_t app : 24;
     uint32_t type : 8;
     uint32_t mod : 32;
-} LDG_PACKED libresteam_game_id_comp_t;
+} libresteam_game_id_comp_t;
 
 typedef union libresteam_game_id
 {
     uint64_t all;
     libresteam_game_id_comp_t comp;
-} LDG_PACKED libresteam_game_id_t;
+} libresteam_game_id_t;
 
 LDG_EXPORT uint32_t libresteam_game_id_set(libresteam_game_id_t *id, uint32_t app, uint32_t mod, libresteam_game_id_type_t type);
 LDG_EXPORT uint8_t libresteam_game_id_valid_is(libresteam_game_id_t id);

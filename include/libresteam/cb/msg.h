@@ -13,6 +13,6 @@ typedef struct libresteam_cb_msg
     uint8_t *param;
     uint32_t param_size;
     uint8_t pudding[4];
-} LDG_PACKED libresteam_cb_msg_t;
+} libresteam_cb_msg_t;
 
 #endif

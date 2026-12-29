@@ -155,7 +155,7 @@ uint32_t libresteam_inventory_all_items_get(const libresteam_backend_set_t *set,
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -173,7 +173,7 @@ uint32_t libresteam_inventory_items_by_id_get(const libresteam_backend_set_t *se
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -207,7 +207,7 @@ uint32_t libresteam_inventory_res_deserialize(const libresteam_backend_set_t *se
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -225,7 +225,7 @@ uint32_t libresteam_inventory_items_generate(const libresteam_backend_set_t *set
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -243,7 +243,7 @@ uint32_t libresteam_inventory_promo_items_grant(const libresteam_backend_set_t *
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -261,7 +261,7 @@ uint32_t libresteam_inventory_promo_item_add(const libresteam_backend_set_t *set
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -279,7 +279,7 @@ uint32_t libresteam_inventory_promo_items_add(const libresteam_backend_set_t *se
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -297,7 +297,7 @@ uint32_t libresteam_inventory_item_consume(const libresteam_backend_set_t *set, 
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -315,7 +315,7 @@ uint32_t libresteam_inventory_items_xchg(const libresteam_backend_set_t *set, ui
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -333,7 +333,7 @@ uint32_t libresteam_inventory_item_quantity_xfer(const libresteam_backend_set_t 
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -365,7 +365,7 @@ uint32_t libresteam_inventory_item_drop_trigger(const libresteam_backend_set_t *
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -383,7 +383,7 @@ uint32_t libresteam_inventory_items_trade(const libresteam_backend_set_t *set, u
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -568,7 +568,7 @@ uint32_t libresteam_inventory_property_update_start(const libresteam_backend_set
 
     if (LDG_UNLIKELY(!update_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *update_out = LIBRESTEAM_INVENTORY_UPDATE_INVALID;
+    *update_out = UINT64_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -656,7 +656,7 @@ uint32_t libresteam_inventory_property_update_submit(const libresteam_backend_se
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }
@@ -674,7 +674,7 @@ uint32_t libresteam_inventory_item_inspect(const libresteam_backend_set_t *set, 
 
     if (LDG_UNLIKELY(!res_out)) { return LDG_ERR_FUNC_ARG_NULL; }
 
-    *res_out = LIBRESTEAM_INVENTORY_RES_INVALID;
+    *res_out = UINT32_MAX;
 
     ret = inventory_ops_get(set, &ops, &ctx);
     if (ret != LDG_ERR_AOK) { return ret; }

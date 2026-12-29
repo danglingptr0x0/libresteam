@@ -23,7 +23,7 @@ static uint32_t mod_log_cb(void *handle, const char *fmt, ...)
     libresteam_mod_t *mod = (libresteam_mod_t *)handle;
     libresteam_mod_host_t *mods = 0x0;
     char text[LDG_LOGGING_LN_CAP] = LDG_ARR_ZERO_INIT;
-    va_list args;
+    va_list args = LDG_STRUCT_ZERO_INIT;
     uint64_t len = 0x0;
     uint32_t res = LDG_ERR_AOK;
     uint8_t trunc = LDG_TRUTH_FALSE;
@@ -115,107 +115,6 @@ static uint32_t mod_cleanup_reg_cb(void *handle, libresteam_mod_cleanup_cb_t cb,
     return ldg_mut_unlock(&mods->mut);
 }
 
-static uint32_t mod_cmd_reg_cb(void *handle, const libresteam_mod_cmd_t *cmd)
-{
-    libresteam_mod_t *mod = (libresteam_mod_t *)handle;
-    libresteam_mod_host_t *mods = 0x0;
-    uint32_t idx = 0x0;
-    uint32_t cmp = 0x0;
-    uint32_t res = LDG_ERR_AOK;
-
-    if (LDG_UNLIKELY(!mod || !cmd || !mod->owner)) { return LDG_ERR_FUNC_ARG_NULL; }
-
-    if (LDG_UNLIKELY(!cmd->name || !cmd->desc || !cmd->words || !cmd->cb)) { return LDG_ERR_FUNC_ARG_INVALID; }
-
-    mods = (libresteam_mod_host_t *)mod->owner;
-    res = ldg_mut_lock(&mods->mut);
-    if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-    if (!mod->accepting || mods->stopping)
-    {
-        res = ldg_mut_unlock(&mods->mut);
-        if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-        return LDG_ERR_CLOSED;
-    }
-
-    if (mods->cmd_cunt == LIBRESTEAM_MOD_CMD_MAX)
-    {
-        res = ldg_mut_unlock(&mods->mut);
-        if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-        return LDG_ERR_FULL;
-    }
-
-    for (idx = 0; idx < mods->cmd_cunt; idx++)
-    {
-        res = ldg_str_cmp(mods->cmd[idx].name, cmd->name, LIBRESTEAM_MOD_NAME_MAX, &cmp);
-        if (LDG_UNLIKELY(res != LDG_ERR_AOK))
-        {
-            res = ldg_mut_unlock(&mods->mut);
-            if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-            return LDG_ERR_STR_INVALID;
-        }
-
-        if (cmp == LDG_ARITH_ORD_EQ)
-        {
-            res = ldg_mut_unlock(&mods->mut);
-            if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-            return LDG_ERR_EXISTS;
-        }
-    }
-
-    mods->cmd[mods->cmd_cunt] = *cmd;
-    mods->cmd[mods->cmd_cunt].mod = mod;
-    mods->cmd_cunt++;
-    return ldg_mut_unlock(&mods->mut);
-}
-
-static uint32_t mod_cmd_get_cb(void *handle, uint32_t idx, libresteam_mod_cmd_t *out)
-{
-    libresteam_mod_t *mod = (libresteam_mod_t *)handle;
-    libresteam_mod_host_t *mods = 0x0;
-    uint32_t res = LDG_ERR_AOK;
-
-    if (LDG_UNLIKELY(!mod || !out || !mod->owner)) { return LDG_ERR_FUNC_ARG_NULL; }
-
-    mods = (libresteam_mod_host_t *)mod->owner;
-    res = ldg_mut_lock(&mods->mut);
-    if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-    if (mods->stopping || idx >= mods->cmd_cunt)
-    {
-        res = ldg_mut_unlock(&mods->mut);
-        if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-        return LDG_ERR_NOT_FOUND;
-    }
-
-    *out = mods->cmd[idx];
-    return ldg_mut_unlock(&mods->mut);
-}
-
-static uint32_t mod_cmds_remove(libresteam_mod_host_t *mods, libresteam_mod_t *mod)
-{
-    uint32_t src = UINT32_MAX;
-    uint32_t dst = 0x0;
-    uint32_t res = LDG_ERR_AOK;
-
-    res = ldg_mut_lock(&mods->mut);
-    if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-    for (src = 0; src < mods->cmd_cunt; src++)
-    {
-        if (mods->cmd[src].mod == mod) { continue; }
-
-        mods->cmd[dst++] = mods->cmd[src];
-    }
-    mods->cmd_cunt = dst;
-    return ldg_mut_unlock(&mods->mut);
-}
-
 static uint32_t mod_ticks_remove(libresteam_mod_host_t *mods, libresteam_mod_t *mod)
 {
     uint32_t src = UINT32_MAX;
@@ -275,11 +174,7 @@ static uint32_t mod_file_ld(libresteam_mod_host_t *mods)
     res = ldg_logging_ln_wr(mods->log_path, LDG_LOGGING_LVL_INFO, "mod init; file: %s; res: %u32", mod->name, res);
     if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
 
-    res = mod_ticks_remove(mods, mod);
-    if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
-
-    res = mod_cmds_remove(mods, mod);
-    return res;
+    return mod_ticks_remove(mods, mod);
 }
 
 static uint32_t mod_next_get(const libresteam_mod_host_t *mods, const char *path, const char *after, char *out, uint64_t cap)
@@ -423,7 +318,7 @@ static uint32_t mod_scan_init(libresteam_mod_host_t *mods)
     return mod_dir_ld(mods);
 }
 
-uint32_t libresteam_mod_ld(libresteam_mod_host_t *mods, const libresteam_mod_api_t *seed)
+uint32_t libresteam_mod_ld(libresteam_mod_host_t *mods, const libresteam_mod_ops_t *seed)
 {
     uint32_t res = LDG_ERR_AOK;
     uint32_t mod_cunt = 0x0;
@@ -453,13 +348,11 @@ uint32_t libresteam_mod_ld(libresteam_mod_host_t *mods, const libresteam_mod_api
 
     mods->ld_done = LDG_TRUTH_TRUE;
     mods->loading = LDG_TRUTH_TRUE;
-    mods->api.version = LIBRESTEAM_MOD_API_VERSION;
+    mods->api.rev = LIBRESTEAM_MOD_OPS_REV;
     mods->api.size = (uint32_t)sizeof(mods->api);
     mods->api.log = mod_log_cb;
     mods->api.tick_reg = mod_tick_reg_cb;
     mods->api.cleanup_reg = mod_cleanup_reg_cb;
-    mods->api.cmd_reg = mod_cmd_reg_cb;
-    mods->api.cmd_get = mod_cmd_get_cb;
     res = mod_scan_init(mods);
     if (LDG_UNLIKELY(res != LDG_ERR_AOK))
     {
@@ -490,7 +383,7 @@ uint32_t libresteam_mod_ld(libresteam_mod_host_t *mods, const libresteam_mod_api
     return LDG_ERR_AOK;
 }
 
-uint32_t libresteam_mod_dir_ld(libresteam_mod_host_t *mods, const libresteam_mod_api_t *seed, const char *root)
+uint32_t libresteam_mod_dir_ld(libresteam_mod_host_t *mods, const libresteam_mod_ops_t *seed, const char *root)
 {
     uint32_t res = LDG_ERR_AOK;
 
@@ -525,7 +418,6 @@ uint32_t libresteam_mod_unld(libresteam_mod_host_t *mods)
     if (mods->dispatching || mods->loading) { return ldg_mut_unlock(&mods->mut); }
 
     mods->tick_cunt = 0;
-    mods->cmd_cunt = 0;
     res = ldg_mut_unlock(&mods->mut);
     if (LDG_UNLIKELY(res != LDG_ERR_AOK)) { return res; }
 
